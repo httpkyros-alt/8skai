@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Binary Code Screen</title>
+  <style>
+    body {
+      background: black;
+      color: hsl(0, 100%, 50%);
+      font-family: monospace;
+      font-size: 16px;
+      white-space: pre;
+      overflow: hidden;
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    #binary {
+      line-height: 1.2;
+    }
+
+    /* Special styling for the message */
+    .message {
+      color: #ff0040;
+      font-weight: bold;
+      text-shadow: 0 0 10px #ff0040, 0 0 20px #ff0040, 0 0 30px #ff0040;
+      animation: glow 1.5s infinite alternate;
+    }
+
+    @keyframes glow {
+      from {
+        text-shadow: 0 0 5px #ff0040, 0 0 10px #ff0040, 0 0 20px #ff0040;
+        opacity: 0.7;
+      }
+      to {
+        text-shadow: 0 0 20px #ff0040, 0 0 40px #ff0040, 0 0 60px #ff0040;
+        opacity: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <pre id="binary"></pre>
+
+  <script>
+    const rows = 25;  
+    const cols = 80;   
+    const speed = 100; 
+    const message = "imissyou";
+
+    function generateBinaryLine() {
+      let line = "";
+      for (let i = 0; i < cols; i++) {
+        line += Math.random() > 0.5 ? "1" : "0";
+      }
+      return line;
+    }
+
+    function displayBinary() {
+      let output = "";
+      let middleRow = Math.floor(rows / 2);
+      let startCol = Math.floor((cols - message.length) / 2);
+
+      for (let i = 0; i < rows; i++) {
+        let line = generateBinaryLine();
+
+        if (i === middleRow) {
+          // Wrap the message with span for glowing effect
+          line = 
+            line.substring(0, startCol) + 
+            `<span class="message">${message}</span>` + 
+            line.substring(startCol + message.length);
+        }
+
+        output += line + "\n";
+      }
+
+      document.getElementById("binary").innerHTML = output;
+    }
+
+    setInterval(displayBinary, speed);
+  </script>
+</body>
+</html>
